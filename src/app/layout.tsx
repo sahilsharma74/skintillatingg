@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import MagazineCursor from "@/components/effects/MagazineCursor";
+import WhatsAppWidget from "@/components/WhatsAppWidget";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -170,6 +171,7 @@ export default function RootLayout({
       <body className={`${playfair.variable} ${inter.variable} antialiased overflow-x-hidden bg-[#1C3329] text-[#F5F5DC]`}>
         <MagazineCursor />
         {children}
+        <WhatsAppWidget />
       </body>
     </html>
   );

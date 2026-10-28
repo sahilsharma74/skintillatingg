@@ -223,6 +223,574 @@ body {
   animation: expandGoldLine 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   WhatsApp Chat Widget
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes wa-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wa-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    box-shadow: 0 4px 24px rgba(37, 211, 102, 0.55);
+  }
+}
+
+/* Floating Button */
+.wa-widget-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease;
+  animation: wa-pulse 3s ease-in-out infinite;
+}
+
+.wa-widget-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
+}
+
+.wa-widget-button:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 3px;
+}
+
+.wa-widget-button:active {
+  transform: scale(0.95);
+}
+
+/* Chat Window */
+.wa-widget-window {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  z-index: 50;
+  width: 370px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 140px);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #17251E;
+  border: 1px solid rgba(101, 122, 106, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(101, 122, 106, 0.15);
+  animation: wa-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header */
+.wa-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #1C3329;
+  border-bottom: 1px solid rgba(101, 122, 106, 0.3);
+  flex-shrink: 0;
+}
+
+.wa-widget-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(201, 162, 39, 0.4);
+}
+
+.wa-widget-close-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #AEB9A9;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.wa-widget-close-btn:hover {
+  background: rgba(174, 185, 169, 0.15);
+  color: #F5F5DC;
+}
+
+.wa-widget-close-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+/* Chat Body */
+.wa-widget-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #657A6A #17251E;
+}
+
+.wa-widget-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wa-widget-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wa-widget-body::-webkit-scrollbar-thumb {
+  background: #657A6A;
+  border-radius: 4px;
+}
+
+/* Chat Bubbles */
+.wa-bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  word-break: break-word;
+}
+
+.wa-bubble-in {
+  align-self: flex-start;
+  background: #1C3329;
+  color: #F5F5DC;
+  border: 1px solid rgba(101, 122, 106, 0.3);
+  border-bottom-left-radius: 4px;
+}
+
+.wa-bubble-out {
+  align-self: flex-end;
+  background: rgba(201, 162, 39, 0.12);
+  color: #F5F5DC;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-bottom-right-radius: 4px;
+}
+
+/* Option Buttons Grid */
+.wa-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.wa-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(101, 122, 106, 0.12);
+  border: 1px solid rgba(101, 122, 106, 0.3);
+  color: #F5F5DC;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.wa-option-btn:hover {
+  background: rgba(101, 122, 106, 0.22);
+  border-color: rgba(174, 185, 169, 0.5);
+  transform: translateX(2px);
+}
+
+.wa-option-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+.wa-option-skip {
+  border-style: dashed;
+  color: #AEB9A9;
+  font-style: italic;
+}
+
+/* ── Multi-select checkbox-style treatment options ──────────────────────── */
+
+/* Wrapper that holds the options list + sticky footer */
+.wa-treatment-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Override the base option-btn for checkbox rows */
+.wa-option-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  text-align: left;
+  transform: none !important; /* disable slide-in on checkbox rows */
+}
+
+.wa-option-check:hover {
+  background: rgba(101, 122, 106, 0.2);
+  border-color: rgba(174, 185, 169, 0.45);
+}
+
+/* Selected state: gold border + deeper background */
+.wa-option-check--selected {
+  background: rgba(201, 162, 39, 0.1);
+  border-color: rgba(201, 162, 39, 0.5);
+}
+
+.wa-option-check--selected:hover {
+  background: rgba(201, 162, 39, 0.15);
+  border-color: rgba(201, 162, 39, 0.65);
+}
+
+/* The small checkbox square */
+.wa-check-indicator {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(101, 122, 106, 0.5);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+  color: #1C3329;
+}
+
+.wa-option-check--selected .wa-check-indicator {
+  background: #C9A227;
+  border-color: #C9A227;
+  color: #17251E;
+}
+
+.wa-check-label {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Footer with the Continue button */
+.wa-treatment-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(101, 122, 106, 0.2);
+}
+
+/* Continue button */
+.wa-continue-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #25D366;
+  color: white;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+}
+
+.wa-continue-btn:hover:not(:disabled) {
+  background: #20bd5a;
+  transform: translateY(-1px);
+}
+
+.wa-continue-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+.wa-continue-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Input Area */
+.wa-widget-input-area {
+  padding: 10px 14px 14px;
+  background: #1C3329;
+  border-top: 1px solid rgba(101, 122, 106, 0.3);
+  flex-shrink: 0;
+}
+
+.wa-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.wa-input,
+.wa-textarea {
+  flex: 1;
+  background: rgba(101, 122, 106, 0.1);
+  border: 1px solid rgba(101, 122, 106, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #F5F5DC;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+
+.wa-input::placeholder,
+.wa-textarea::placeholder {
+  color: #AEB9A9;
+  opacity: 0.7;
+}
+
+.wa-input:focus,
+.wa-textarea:focus {
+  border-color: rgba(201, 162, 39, 0.5);
+}
+
+.wa-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.wa-send-btn:hover {
+  background: #20bd5a;
+  transform: scale(1.05);
+}
+
+.wa-send-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+/* Summary Card */
+.wa-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.wa-summary-card {
+  background: rgba(101, 122, 106, 0.08);
+  border: 1px solid rgba(101, 122, 106, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wa-summary-label {
+  font-family: var(--font-inter);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #AEB9A9;
+}
+
+.wa-summary-value-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  color: #F5F5DC;
+  font-family: var(--font-inter);
+  font-size: 13px;
+}
+
+.wa-summary-msg {
+  word-break: break-word;
+  max-width: 250px;
+}
+
+.wa-edit-btn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #AEB9A9;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wa-edit-btn:hover {
+  background: rgba(174, 185, 169, 0.15);
+  color: #C9A227;
+}
+
+.wa-edit-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 1px;
+}
+
+/* Submit Button */
+.wa-submit-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #25D366;
+  color: white;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.wa-submit-btn:hover {
+  background: #20bd5a;
+  transform: translateY(-1px);
+}
+
+.wa-submit-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+/* Fallback */
+.wa-fallback {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  text-align: center;
+}
+
+.wa-fallback-link {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: #C9A227;
+  color: #17251E;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.wa-fallback-link:hover {
+  background: #d4af37;
+}
+
+.wa-restart-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(101, 122, 106, 0.3);
+  color: #AEB9A9;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wa-restart-btn:hover {
+  background: rgba(101, 122, 106, 0.12);
+  color: #F5F5DC;
+}
+
+.wa-restart-btn:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+/* Error Message */
+.wa-error {
+  color: #f87171;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.wa-error-inline {
+  margin-bottom: 6px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .wa-widget-button {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .wa-widget-window {
+    bottom: 80px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 100px);
+    border-radius: 14px;
+  }
+}
+
 /* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
 
@@ -231,7 +799,9 @@ body {
   .cinematic-card-lift,
   .animate-gold-line,
   .animate-gold-shimmer,
-  .animate-emblem-flow {
+  .animate-emblem-flow,
+  .wa-widget-button,
+  .wa-widget-window {
     animation: none !important;
     transition: none !important;
     transform: none !important;
