@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { TREATMENTS_DATA } from "@/data/treatments";
+import { searchLocations, formatLocation, IndiaLocation } from "@/data/indiaLocations";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const SKINTILLATINGG_WHATSAPP = "918669813636";
@@ -87,20 +88,20 @@ function buildWhatsAppMessage(
       : "Not Specified";
   const messageLine = message.trim() || "Not Provided";
 
-  return `*SKINTILLATINGG — WEBSITE INQUIRY*
+  return `SKINTILLATINGG — WEBSITE INQUIRY
 
-Inquiry Source: Skintillatingg Website
+Inquiry Platform: Website
 
-*Customer Details*
+Customer Details
 Name: ${name}
 Mobile Number: ${phone}
 Location: ${location}
 
-*Inquiry Type:* ${inquiry}
-*Interested Treatments:*
+Inquiry Type: ${inquiry}
+Interested Treatments:
 ${treatmentBlock}
 
-*Additional Message:*
+Additional Message:
 ${messageLine}
 
 Please assist this customer with their inquiry.`;
@@ -169,6 +170,24 @@ function EditIcon({ className }: { className?: string }) {
     >
       <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
       <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </svg>
+  );
+}
+
+// ─── Location Pin Icon ───────────────────────────────────────────────────────
+function LocationPinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+      <circle cx="12" cy="10" r="3" />
     </svg>
   );
 }
@@ -317,10 +336,28 @@ export default function WhatsAppWidget() {
     setStep(3);
   };
 
+  // ── Filtered locations for Step 3 ─────────────────────────────────────────
+  const locationResults = useMemo(() => {
+    if (step !== 3) return [];
+    return searchLocations(inputVal, 10);
+  }, [step, inputVal]);
+
+  const handleSelectLocation = (loc: IndiaLocation) => {
+    const formatted = formatLocation(loc);
+    setError("");
+    setLocation(formatted);
+    setInputVal("");
+    addMessages([
+      { from: "user", text: formatted },
+      { from: "bot", text: "What can we help you with today?" },
+    ]);
+    setStep(4);
+  };
+
   const handleLocationSubmit = () => {
     const trimmed = inputVal.trim();
     if (!trimmed) {
-      setError("Please enter your city or area.");
+      setError("Please select or enter your city.");
       return;
     }
     setError("");
@@ -591,7 +628,7 @@ export default function WhatsAppWidget() {
                   alt="Skintillatingg Logo"
                   width={40}
                   height={40}
-                  className="rounded-full object-cover"
+                  className="w-[80%] h-auto object-contain"
                 />
               </div>
               <div className="min-w-0">
@@ -626,6 +663,45 @@ export default function WhatsAppWidget() {
                 </p>
               </div>
             ))}
+
+            {/* ── Step 3: City & State Location Selection ───────────────── */}
+            {step === 3 && (
+              <div className="wa-location-picker">
+                <div className="wa-location-header">
+                  <span className="wa-location-header-label">
+                    {inputVal.trim() ? "Matching Cities" : "Popular Cities"}
+                  </span>
+                  <span className="wa-location-count">
+                    {locationResults.length} found
+                  </span>
+                </div>
+
+                {locationResults.length > 0 ? (
+                  <div className="wa-location-list">
+                    {locationResults.map((loc) => (
+                      <button
+                        key={`${loc.city}-${loc.state}`}
+                        type="button"
+                        onClick={() => handleSelectLocation(loc)}
+                        className="wa-location-item"
+                      >
+                        <div className="wa-location-main">
+                          <LocationPinIcon className="w-3.5 h-3.5 text-[#C9A227] flex-shrink-0" />
+                          <span className="wa-location-city">{loc.city}</span>
+                        </div>
+                        <span className="wa-location-state">{loc.state}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="wa-location-empty">
+                    <p>
+                      No exact city match found for &ldquo;{inputVal}&rdquo;. You can still press send to continue with this location.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* ── Step 4: Inquiry Options ───────────────────────────────── */}
             {step === 4 && (
@@ -863,7 +939,7 @@ export default function WhatsAppWidget() {
                         ? "Enter your name..."
                         : step === 2
                         ? "Enter mobile number..."
-                        : "Enter your city or area"
+                        : "Search city or type your area..."
                     }
                     className="wa-input"
                     aria-label={
