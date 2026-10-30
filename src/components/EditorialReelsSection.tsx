@@ -102,7 +102,7 @@ function ReelCard({ reel, onClick }: { reel: ReelItem; onClick: () => void }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onCanPlay={() => setIsLoaded(true)}
           aria-hidden="true"
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 pointer-events-none md:group-hover/card:scale-[1.02] ${
@@ -286,7 +286,7 @@ export default function EditorialReelsSection() {
                 controls
                 muted
                 playsInline
-                preload="metadata"
+                preload="none"
                 className="w-full h-full object-cover"
               />
             ) : (
