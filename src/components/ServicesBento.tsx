@@ -77,6 +77,7 @@ export default function ServicesBento() {
                           muted
                           loop
                           playsInline
+                          preload="none"
                           className="w-full h-full object-cover transition-transform duration-700 pointer-events-none select-none"
                         />
                         <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#17251E]/80 backdrop-blur-sm text-[#F5F5DC] text-[9px] font-label-caps tracking-widest uppercase rounded-xs shadow-md flex items-center gap-1 font-semibold pointer-events-none border border-[#F5F5DC]/20">

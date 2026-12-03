@@ -319,7 +319,19 @@ body {
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1C3329;
   border: 1.5px solid rgba(201, 162, 39, 0.4);
+}
+
+.wa-widget-avatar img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0;
 }
 
 .wa-widget-close-btn {
@@ -602,6 +614,129 @@ body {
 .wa-send-btn:focus-visible {
   outline: 2px solid #C9A227;
   outline-offset: 2px;
+}
+
+/* ── Location Autocomplete & Quick Selection (Step 3) ─────────────────── */
+.wa-location-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+  width: 100%;
+}
+
+.wa-location-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.wa-location-header-label {
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #C9A227;
+}
+
+.wa-location-count {
+  font-family: var(--font-inter);
+  font-size: 11px;
+  color: #AEB9A9;
+  opacity: 0.8;
+}
+
+.wa-location-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wa-location-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wa-location-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wa-location-list::-webkit-scrollbar-thumb {
+  background: #657A6A;
+  border-radius: 4px;
+}
+
+.wa-location-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(101, 122, 106, 0.12);
+  border: 1px solid rgba(101, 122, 106, 0.3);
+  color: #F5F5DC;
+  font-family: var(--font-inter);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.wa-location-item:hover {
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(201, 162, 39, 0.5);
+  transform: translateX(2px);
+}
+
+.wa-location-item:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+.wa-location-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wa-location-city {
+  font-size: 13px;
+  font-weight: 500;
+  color: #F5F5DC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-location-state {
+  font-size: 11px;
+  color: #AEB9A9;
+  background: rgba(101, 122, 106, 0.25);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(101, 122, 106, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wa-location-empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(101, 122, 106, 0.08);
+  border: 1px dashed rgba(101, 122, 106, 0.35);
+  text-align: center;
+}
+
+.wa-location-empty p {
+  font-size: 12px;
+  color: #AEB9A9;
+  margin: 0;
 }
 
 /* Summary Card */

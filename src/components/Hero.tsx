@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export default function Hero() {
@@ -182,10 +183,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* RIGHT SIDE PANEL (approx 58% desktop width containing akshaya.jpg) */}
+      {/* RIGHT SIDE PANEL (containing akshaya.jpg) */}
       <div
         data-cursor="EXPLORE"
-        className="relative w-full md:w-[58%] min-h-[480px] sm:min-h-[550px] md:min-h-[calc(100vh-80px)] bg-[#17251E] overflow-hidden"
+        className="relative w-full md:flex-1 min-h-[480px] sm:min-h-[550px] md:min-h-[calc(100vh-80px)] bg-[#17251E] overflow-hidden flex items-center justify-center"
       >
         {/* Subtle Brand Watermark (Top Right) */}
         <div
@@ -203,10 +204,13 @@ export default function Hero() {
         </div>
 
         {/* Hero Photograph: akshaya.jpg */}
-        <img
+        <Image
           src="/images/akshaya.jpg"
           alt="Dr. Akshaya Jain Clinical Practice"
-          className={`w-full h-full object-cover object-[50%_20%] min-h-[480px] sm:min-h-[550px] md:min-h-full transition-all duration-1200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 58vw"
+          className={`object-cover object-center transition-all duration-1200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isMounted ? "opacity-100 scale-100" : "opacity-0 scale-105"
           }`}
         />

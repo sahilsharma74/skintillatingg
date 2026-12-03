@@ -12,13 +12,27 @@ export function formatLocation(loc: IndiaLocation): string {
   return `${loc.city}, ${loc.state}`;
 }
 
+export const POPULAR_LOCATIONS: IndiaLocation[] = [
+  { city: "Pune", state: "Maharashtra" },
+  { city: "Mumbai", state: "Maharashtra" },
+  { city: "Delhi", state: "Delhi" },
+  { city: "Bengaluru", state: "Karnataka" },
+  { city: "Hyderabad", state: "Telangana" },
+  { city: "Nashik", state: "Maharashtra" },
+  { city: "Nagpur", state: "Maharashtra" },
+  { city: "Thane", state: "Maharashtra" },
+];
+
 /**
  * Filter locations by query (case-insensitive, matches city or state).
+ * If query is empty, returns popular/common locations.
  * Returns up to `limit` results, prioritising entries that start with the query.
  */
 export function searchLocations(query: string, limit = 8): IndiaLocation[] {
   const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
+  if (!q) {
+    return POPULAR_LOCATIONS.slice(0, limit);
+  }
 
   const starts: IndiaLocation[] = [];
   const contains: IndiaLocation[] = [];
@@ -26,17 +40,15 @@ export function searchLocations(query: string, limit = 8): IndiaLocation[] {
   for (const loc of INDIA_LOCATIONS) {
     const cityLow = loc.city.toLowerCase();
     const stateLow = loc.state.toLowerCase();
-    const matchesCity = cityLow.includes(q);
-    const matchesState = stateLow.includes(q);
-    if (!matchesCity && !matchesState) continue;
+    const fullLow = `${cityLow}, ${stateLow}`;
 
-    if (cityLow.startsWith(q) || stateLow.startsWith(q)) {
+    if (cityLow.startsWith(q)) {
       starts.push(loc);
-    } else {
+    } else if (stateLow.startsWith(q) || cityLow.includes(q) || fullLow.includes(q)) {
       contains.push(loc);
     }
 
-    if (starts.length + contains.length >= limit * 3) break; // early exit
+    if (starts.length + contains.length >= limit * 3) break;
   }
 
   return [...starts, ...contains].slice(0, limit);
