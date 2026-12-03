@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import SmartInternalLink from "@/components/SmartInternalLink";
 
 interface ModalityVideo {
   id: string;
@@ -251,7 +252,10 @@ export default function CiatnModalitiesSection() {
               CIATN Modalities & Equipment
             </h2>
             <p className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light">
-              Explore the advanced modalities, equipment and technology used to support hands-on learning and practical training at CIATN.
+              <SmartInternalLink
+                text="Explore the advanced modalities, equipment and technology used to support hands-on learning and practical training at CIATN."
+                variant="dark"
+              />
             </p>
           </div>
 

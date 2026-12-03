@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ScrollReveal from "@/components/effects/ScrollReveal";
+import TreatmentLink, { ContextualTreatmentText } from "@/components/TreatmentLink";
 
 export interface ServiceCardData {
   num: string;
@@ -104,12 +105,21 @@ export default function ServicesBento() {
 
                   {/* Large Treatment Title */}
                   <h3 className="font-display text-[22px] sm:text-[25px] text-[#17251E] mb-3 font-normal leading-snug">
-                    {service.title}
+                    <TreatmentLink
+                      href={`/treatments/${service.title.toLowerCase().replace(/ /g, "-")}`}
+                      variant="light"
+                    >
+                      {service.title}
+                    </TreatmentLink>
                   </h3>
 
                   {/* Short Description */}
                   <p className="font-body-md text-[14px] text-[#1C3329]/90 leading-relaxed font-light mb-6 flex-grow">
-                    {service.desc}
+                    <ContextualTreatmentText
+                      text={service.desc}
+                      excludeSlug={service.title.toLowerCase().replace(/ /g, "-")}
+                      variant="light"
+                    />
                   </p>
                 </div>
 

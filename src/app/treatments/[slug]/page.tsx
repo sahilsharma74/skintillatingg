@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmartInternalLink from "@/components/SmartInternalLink";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import type { Metadata } from "next";
 
@@ -118,7 +119,11 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPro
             {treatment.title}
           </h1>
           <p className="font-body-md text-lg sm:text-xl text-[#F5F5DC]/90 leading-relaxed font-normal">
-            {treatment.excerpt}
+            <SmartInternalLink
+              text={treatment.excerpt}
+              excludeSlug={treatment.slug}
+              variant="dark"
+            />
           </p>
         </div>
       </section>
@@ -135,7 +140,13 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPro
               </span>
               <div className="space-y-4 font-body-md text-base sm:text-lg text-[#F5F5DC]/90 leading-relaxed">
                 {treatment.fullDescription.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
+                  <p key={index}>
+                    <SmartInternalLink
+                      text={paragraph}
+                      excludeSlug={treatment.slug}
+                      variant="dark"
+                    />
+                  </p>
                 ))}
               </div>
             </div>
@@ -213,7 +224,11 @@ export default async function TreatmentDetailPage({ params }: TreatmentDetailPro
                     >
                       <h4 className="font-display text-lg text-[#F5F5DC]">{faq.question}</h4>
                       <p className="font-body-md text-sm text-[#F5F5DC]/80 leading-relaxed">
-                        {faq.answer}
+                        <SmartInternalLink
+                          text={faq.answer}
+                          excludeSlug={treatment.slug}
+                          variant="dark"
+                        />
                       </p>
                     </div>
                   ))}

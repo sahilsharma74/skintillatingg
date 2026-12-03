@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import CiatnModalitiesSection from "@/components/technology/CiatnModalitiesSection";
+import CIATNLink from "@/components/CIATNLink";
 import ScrollReveal from "@/components/effects/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ export default function TechnologyPage() {
                 <span className="italic">Clinical Excellence</span>
               </h1>
               <p className="font-body-md text-[#F5F5DC]/90 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-                At CIATN, modern aesthetic education is rooted in hands-on technology exposure. Learn with state-of-the-art clinical devices, understand treatment modalities, and master real-world patient application.
+                At <CIATNLink variant="dark">CIATN</CIATNLink>, modern aesthetic education is rooted in hands-on technology exposure. Learn with state-of-the-art clinical devices, understand treatment modalities, and master real-world patient application.
               </p>
               <div className="pt-4 flex flex-wrap gap-4">
                 <a
@@ -130,7 +131,7 @@ export default function TechnologyPage() {
               </h2>
               <div className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light space-y-4">
                 <p>
-                  Aesthetic education cannot remain purely theoretical. At CIATN, we believe true clinical confidence stems from understanding the precise engineering, physical mechanisms, and safety protocols of modern aesthetic machinery.
+                  Aesthetic education cannot remain purely theoretical. At <CIATNLink variant="light">CIATN</CIATNLink>, we believe true clinical confidence stems from understanding the precise engineering, physical mechanisms, and safety protocols of modern aesthetic machinery.
                 </p>
                 <p>
                   Students are trained to evaluate skin profiles, select appropriate laser wavelengths, calibrate energy fluences, and perform multi-modality treatment protocols under strict doctor supervision.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TreatmentLink from "@/components/TreatmentLink";
 
 export default function EditorialIntro() {
   return (
@@ -25,7 +26,23 @@ export default function EditorialIntro() {
           {/* Right Column: Narrative Copy & Link */}
           <div className="lg:col-span-5 space-y-6 pt-2">
             <p className="font-body-md text-[15px] sm:text-[16px] leading-[28px] text-[#1C3329] font-normal">
-              Dr. Akshaya Jain is an award-winning aesthetic cosmetologist and celebrity hair specialist based in Pune, with over 12 years of clinical experience. She specializes in advanced skin, hair, and laser therapies.
+              Dr. Akshaya Jain is an award-winning aesthetic cosmetologist and celebrity hair specialist based in Pune, with over 12 years of clinical experience. She specializes in advanced skin, hair, and laser therapies—including{" "}
+              <TreatmentLink href="/treatments/hifu" variant="light">
+                HIFU
+              </TreatmentLink>
+              ,{" "}
+              <TreatmentLink href="/treatments/chemical-peel" variant="light">
+                Chemical Peel
+              </TreatmentLink>
+              ,{" "}
+              <TreatmentLink href="/treatments/laser-hair-reduction" variant="light">
+                Laser Hair Reduction
+              </TreatmentLink>
+              , and{" "}
+              <TreatmentLink href="/treatments/gfc-hair" variant="light">
+                GFC Hair
+              </TreatmentLink>{" "}
+              protocols.
             </p>
             <p className="font-body-md text-[15px] sm:text-[16px] leading-[28px] text-[#1C3329]/90 font-light">
               Her philosophy centers on enhancing natural beauty while preserving individual expression-combining FDA-approved technologies with bespoke treatment plans tailored to each patient&apos;s unique anatomical canvas.

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import CIATNLink from "@/components/CIATNLink";
 import ScrollReveal from "@/components/effects/ScrollReveal";
 
 interface ProgramItem {
@@ -125,7 +126,7 @@ export default function TrainingPage() {
               <span className="italic">Into a Profession</span>
             </h1>
             <p className="font-body-md text-[#F5F5DC]/90 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-              Chromocosmo Institute of Aesthetics, Trichology & Nutrition (CIATN) delivers rigorous clinical education, hands-on technology training, and expert doctor mentorship.
+              Chromocosmo Institute of Aesthetics, Trichology & Nutrition (<CIATNLink variant="dark">CIATN</CIATNLink>) delivers rigorous clinical education, hands-on technology training, and expert doctor mentorship.
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
@@ -182,7 +183,7 @@ export default function TrainingPage() {
               </h2>
               <div className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light space-y-4">
                 <p>
-                  CIATN was established to bridge the gap between academic theory and real-world clinical practice in cosmetology, laser therapy, and trichology.
+                  <CIATNLink variant="light">CIATN</CIATNLink> was established to bridge the gap between academic theory and real-world clinical practice in cosmetology, laser therapy, and trichology.
                 </p>
                 <p>
                   Our curriculum is designed around real clinical cases, modern aesthetic machinery, safety protocols, and personalized mentorship from practicing medical doctors.
@@ -205,7 +206,7 @@ export default function TrainingPage() {
                 The CIATN Advantage
               </h2>
               <p className="font-body-md text-sm text-[#F5F5DC]/80 font-light">
-                Why medical practitioners and aesthetic professionals choose CIATN for their clinical education.
+                Why medical practitioners and aesthetic professionals choose <CIATNLink variant="dark">CIATN</CIATNLink> for their clinical education.
               </p>
             </div>
 
@@ -242,7 +243,7 @@ export default function TrainingPage() {
               Learn Beyond the Classroom
             </h2>
             <p className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light">
-              CIATN blends classroom lectures with interactive case discussions, video demonstrations, and immediate practical application.
+              <CIATNLink variant="light">CIATN</CIATNLink> blends classroom lectures with interactive case discussions, video demonstrations, and immediate practical application.
             </p>
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-xs text-[#F5F5DC]/90">

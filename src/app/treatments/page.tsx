@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/effects/ScrollReveal";
+import SmartInternalLink from "@/components/SmartInternalLink";
 import {
   TREATMENTS_DATA,
   TREATMENT_CATEGORIES,
@@ -248,7 +249,11 @@ export default function TreatmentsPage() {
                         {treatment.title}
                       </h3>
                       <p className="font-body-md text-sm text-[#F5F5DC]/80 line-clamp-3 leading-relaxed">
-                        {treatment.excerpt}
+                        <SmartInternalLink
+                          text={treatment.excerpt}
+                          excludeSlug={treatment.slug}
+                          variant="dark"
+                        />
                       </p>
 
                       {/* Quick Specs Pill Badges */}

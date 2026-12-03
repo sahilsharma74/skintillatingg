@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import ScrollReveal from "@/components/effects/ScrollReveal";
+import CIATNLink from "@/components/CIATNLink";
 
 export const metadata: Metadata = {
   title: "Aesthetic Medicine Careers & Professional Training | CIATN | Skintillatingg",
@@ -85,7 +86,7 @@ export default function CareerPage() {
                 <span className="italic">Into a Career</span>
               </h1>
               <p className="font-body-md text-[#F5F5DC]/90 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-                Build a rewarding professional path in aesthetic medicine, clinical cosmetology, and trichology with structured education, clinical confidence, and ongoing mentorship from CIATN.
+                Build a rewarding professional path in aesthetic medicine, clinical cosmetology, and trichology with structured education, clinical confidence, and ongoing mentorship from <CIATNLink variant="dark">CIATN</CIATNLink>.
               </p>
               <div className="pt-4 flex flex-wrap gap-4">
                 <a
@@ -244,7 +245,7 @@ export default function CareerPage() {
                 More Than a Certificate
               </h2>
               <p className="font-body-md text-sm text-[#F5F5DC]/80 font-light">
-                Essential professional capabilities developed through structured CIATN clinical education.
+                Essential professional capabilities developed through structured <CIATNLink variant="dark">CIATN</CIATNLink> clinical education.
               </p>
             </div>
 
@@ -278,7 +279,7 @@ export default function CareerPage() {
               </h2>
               <div className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light space-y-4">
                 <p>
-                  Professional development in aesthetic medicine does not stop when training completes. At CIATN, we provide ongoing clinical mentorship, advice on clinic setup protocols, and access to advanced refresher workshops.
+                  Professional development in aesthetic medicine does not stop when training completes. At <CIATNLink variant="light">CIATN</CIATNLink>, we provide ongoing clinical mentorship, advice on clinic setup protocols, and access to advanced refresher workshops.
                 </p>
                 <p>
                   Whether you are integrating new laser technology into your existing practice or establishing an independent clinical facility, our team offers evidence-based guidance every step of the way.
@@ -308,7 +309,7 @@ export default function CareerPage() {
               Think Beyond Borders
             </h2>
             <p className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 font-light leading-relaxed">
-              CIATN curriculum is benchmarked against international aesthetic treatment standards, safety regulations, and cutting-edge global energy-based protocols.
+              <CIATNLink variant="dark">CIATN</CIATNLink> curriculum is benchmarked against international aesthetic treatment standards, safety regulations, and cutting-edge global energy-based protocols.
             </p>
           </div>
         </ScrollReveal>
@@ -362,7 +363,7 @@ export default function CareerPage() {
                 Build Skills. Build Confidence. Build Your Future.
               </h2>
               <p className="font-body-md text-sm sm:text-base text-[#F5F5DC]/85 leading-relaxed font-light">
-                For practitioners aspiring to establish their own clinical facilities, CIATN offers insights into machine selection economics, clinic layout planning, treatment pricing models, and patient consent compliance.
+                For practitioners aspiring to establish their own clinical facilities, <CIATNLink variant="light">CIATN</CIATNLink> offers insights into machine selection economics, clinic layout planning, treatment pricing models, and patient consent compliance.
               </p>
             </div>
           </div>
@@ -398,7 +399,7 @@ export default function CareerPage() {
             </h2>
             <div className="bg-[#17251E]/90 border border-[#657A6A]/30 p-8 rounded-xl text-left space-y-3 cinematic-card-lift">
               <p className="font-body-md text-sm text-[#F5F5DC]/85 font-light leading-relaxed">
-                CIATN graduates successfully operate as clinical cosmetologists, laser specialists, trichology practitioners, and clinic founders across reputed medical centers and private practices.
+                <CIATNLink variant="dark">CIATN</CIATNLink> graduates successfully operate as clinical cosmetologists, laser specialists, trichology practitioners, and clinic founders across reputed medical centers and private practices.
               </p>
             </div>
           </div>
@@ -414,7 +415,7 @@ export default function CareerPage() {
             </span>
             <h3 className="font-display text-2xl text-[#F5F5DC]">Placement Success</h3>
             <p className="font-body-md text-xs sm:text-sm text-[#F5F5DC]/80 font-light leading-relaxed">
-              Reflecting high career transition rates and professional satisfaction among CIATN certified graduates in clinical settings.
+              Reflecting high career transition rates and professional satisfaction among <CIATNLink variant="light">CIATN</CIATNLink> certified graduates in clinical settings.
             </p>
           </div>
         </ScrollReveal>
