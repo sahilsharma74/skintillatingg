@@ -4,9 +4,13 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import { searchLocations, formatLocation, IndiaLocation } from "@/data/indiaLocations";
+import {
+  validateIndianPhone,
+  buildWhatsAppInquiryMessage,
+  getWhatsAppUrl,
+} from "@/lib/whatsapp";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-const SKINTILLATINGG_WHATSAPP = "918669813636";
 
 type InquiryType =
   | "Book a Consultation"
@@ -54,11 +58,6 @@ interface ChatMessage {
 type Step = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-function validatePhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s\-()]/g, "");
-  return /^(\+91)?[6-9]\d{9}$/.test(cleaned);
-}
-
 function normalizePhone(phone: string): string {
   return phone.replace(/[\s\-()]/g, "");
 }
@@ -72,39 +71,6 @@ function getInquiryLabel(type: InquiryType): string {
     "General Inquiry": "General Inquiry from Website",
   };
   return map[type];
-}
-
-function buildWhatsAppMessage(
-  name: string,
-  phone: string,
-  location: string,
-  inquiry: InquiryType,
-  treatments: string[],
-  message: string
-): string {
-  const treatmentBlock =
-    treatments.length > 0
-      ? treatments.map((t) => `• ${t}`).join("\n")
-      : "Not Specified";
-  const messageLine = message.trim() || "Not Provided";
-
-  return `SKINTILLATINGG — WEBSITE INQUIRY
-
-Inquiry Platform: Website
-
-Customer Details
-Name: ${name}
-Mobile Number: ${phone}
-Location: ${location}
-
-Inquiry Type: ${inquiry}
-Interested Treatments:
-${treatmentBlock}
-
-Additional Message:
-${messageLine}
-
-Please assist this customer with their inquiry.`;
 }
 
 // ─── WhatsApp SVG Icon ───────────────────────────────────────────────────────
@@ -322,7 +288,7 @@ export default function WhatsAppWidget() {
       setError("Please enter your mobile number.");
       return;
     }
-    if (!validatePhone(trimmed)) {
+    if (!validateIndianPhone(trimmed)) {
       setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -521,7 +487,7 @@ export default function WhatsAppWidget() {
       setError("Name is missing. Please go back and enter your name.");
       return;
     }
-    if (!validatePhone(phone)) {
+    if (!validateIndianPhone(phone)) {
       setError("Invalid phone number. Please go back and correct it.");
       return;
     }
@@ -535,16 +501,15 @@ export default function WhatsAppWidget() {
     }
 
     setError("");
-    const message = buildWhatsAppMessage(
+    const message = buildWhatsAppInquiryMessage({
       name,
       phone,
       location,
-      inquiryType as InquiryType,
+      inquiryType,
       treatments,
-      additionalMessage
-    );
-    const encoded = encodeURIComponent(message);
-    const url = `https://wa.me/${SKINTILLATINGG_WHATSAPP}?text=${encoded}`;
+      message: additionalMessage,
+    });
+    const url = getWhatsAppUrl(message);
     setWhatsappUrl(url);
 
     const newWindow = window.open(url, "_blank", "noopener,noreferrer");

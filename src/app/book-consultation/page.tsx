@@ -7,6 +7,12 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import ScrollReveal from "@/components/effects/ScrollReveal";
 import { TREATMENTS_DATA, Treatment } from "@/data/treatments";
+import {
+  validateIndianPhone,
+  buildWhatsAppInquiryMessage,
+  getWhatsAppUrl,
+} from "@/lib/whatsapp";
+import { isFestiveSeasonActive } from "@/lib/festive";
 
 // Grouping 26 treatments into 4 clean categories as requested
 interface CategoryGroup {
@@ -87,7 +93,11 @@ function BookConsultationForm() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
-  const [referenceNumber, setReferenceNumber] = useState<string>("");
+  const [showFestive, setShowFestive] = useState<boolean>(false);
+
+  useEffect(() => {
+    setShowFestive(isFestiveSeasonActive());
+  }, []);
 
   // Custom Luxury Calendar State
   const now = new Date();
@@ -196,8 +206,8 @@ function BookConsultationForm() {
     if (!personalDetails.fullName.trim()) newErrors.fullName = "Full name is required";
     if (!personalDetails.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^[0-[#]?\d{8,15}$/.test(personalDetails.phone.replace(/[\s\-]/g, ""))) {
-      newErrors.phone = "Please enter a valid phone number";
+    } else if (!validateIndianPhone(personalDetails.phone)) {
+      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g., 9876543210)";
     }
     if (!personalDetails.email.trim()) {
       newErrors.email = "Email address is required";
@@ -225,10 +235,19 @@ function BookConsultationForm() {
     }
     setErrors({});
 
-    // Generate dynamic reference number CIATN-2026-XXXX
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const generatedRef = `CIATN-2026-${randomNum}`;
-    setReferenceNumber(generatedRef);
+    const message = buildWhatsAppInquiryMessage({
+      name: personalDetails.fullName,
+      phone: personalDetails.phone,
+      email: personalDetails.email,
+      inquiryType: "Book a Consultation",
+      treatments: selectedTreatments,
+      message: [goals.aestheticGoals, goals.concerns].filter(Boolean).join(" | "),
+      preferredDate: schedule.preferredDate,
+      preferredTime: schedule.preferredTime,
+    });
+    const url = getWhatsAppUrl(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+
     setIsSubmitted(true);
   };
 
@@ -307,7 +326,6 @@ function BookConsultationForm() {
     const title = encodeURIComponent("Skintillatingg Consultation — Dr. Akshaya Jain");
     const details = encodeURIComponent(
       `Consultation Request with Dr. Akshaya Jain.\n\n` +
-        `Reference Number: ${referenceNumber}\n` +
         `Selected Treatments: ${selectedTreatments.join(", ")}\n` +
         `Patient Name: ${personalDetails.fullName}`
     );
@@ -340,7 +358,7 @@ function BookConsultationForm() {
       "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
       `SUMMARY:Skintillatingg Consultation — Dr. Akshaya Jain`,
-      `DESCRIPTION:Consultation Request with Dr. Akshaya Jain.\\nReference: ${referenceNumber}\\nSelected Treatments: ${selectedTreatments.join(", ")}\\nPatient: ${personalDetails.fullName}`,
+      `DESCRIPTION:Consultation Request with Dr. Akshaya Jain.\\nSelected Treatments: ${selectedTreatments.join(", ")}\\nPatient: ${personalDetails.fullName}`,
       `LOCATION:Skintillatingg Medical Aesthetics\\, Opp. to Clover Infotech\\, Pune`,
       `DTSTART:${startIso}`,
       `DTEND:${endIso}`,
@@ -352,23 +370,23 @@ function BookConsultationForm() {
     const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
     const link = document.createElement("a");
     link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", `Skintillatingg-Consultation-${referenceNumber || "Request"}.ics`);
+    link.setAttribute("download", `Skintillatingg-Consultation-${dateStr}.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  const treatmentsFormattedList =
-    selectedTreatments.length > 0 ? selectedTreatments.join(", ") : "General Consultation";
-
-  const whatsappMessage = encodeURIComponent(
-    `Hello Dr. Akshaya Jain Clinic Team,\n\nI have requested a consultation.\n\n` +
-      `Reference Number: ${referenceNumber}\n` +
-      `Name: ${personalDetails.fullName}\n` +
-      `Selected Treatments (${selectedTreatments.length}): ${treatmentsFormattedList}\n` +
-      `Preferred Date: ${schedule.preferredDate}\n` +
-      `Preferred Time: ${schedule.preferredTime}\n\n` +
-      `Please confirm my appointment details.`
+  const whatsappUrl = getWhatsAppUrl(
+    buildWhatsAppInquiryMessage({
+      name: personalDetails.fullName,
+      phone: personalDetails.phone,
+      email: personalDetails.email,
+      inquiryType: "Book a Consultation",
+      treatments: selectedTreatments,
+      message: [goals.aestheticGoals, goals.concerns].filter(Boolean).join(" | "),
+      preferredDate: schedule.preferredDate,
+      preferredTime: schedule.preferredTime,
+    })
   );
 
   return (
@@ -379,8 +397,13 @@ function BookConsultationForm() {
       <section className="relative px-[20px] md:px-[80px] max-w-[1440px] mx-auto pt-12 md:pt-16 pb-8 border-b border-[#657A6A]/30">
         <ScrollReveal direction="up" delay={100} showGoldLine goldLinePosition="bottom" className="max-w-3xl pb-4">
           <div>
-            <div className="inline-block px-3 py-1 bg-[#657A6A]/30 border border-[#AEB9A9]/40 rounded text-[#F5F5DC] font-label-caps text-xs tracking-widest uppercase mb-4 font-semibold">
-              BESPOKE APPOINTMENT REQUEST
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#657A6A]/30 border border-[#AEB9A9]/40 rounded text-[#F5F5DC] font-label-caps text-xs tracking-widest uppercase mb-4 font-semibold">
+              {showFestive && (
+                <span aria-hidden="true" className="text-[#C9A227] text-[11px] leading-none">
+                  ✦
+                </span>
+              )}
+              <span>BESPOKE APPOINTMENT REQUEST</span>
             </div>
             <h1 className="font-display text-[38px] md:text-[54px] leading-tight text-[#F5F5DC] font-normal mb-4">
               Book a <span className="italic text-[#F5F5DC]">Consultation</span>
@@ -402,9 +425,6 @@ function BookConsultationForm() {
                 <span className="material-symbols-outlined text-4xl text-[#C9A227]">task_alt</span>
               </div>
               <div>
-                <span className="font-label-caps text-xs text-[#344C3D] tracking-widest block uppercase mb-1 font-semibold">
-                  REFERENCE CODE: {referenceNumber}
-                </span>
                 <h2 className="font-display text-[32px] md:text-[40px] text-[#17251E]">
                   Consultation Request Received
                 </h2>
@@ -472,7 +492,7 @@ function BookConsultationForm() {
 
               <div className="pt-2 space-y-4">
                 <a
-                  href={`https://wa.me/918669813636?text=${whatsappMessage}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#1C3329] text-[#F5F5DC] font-button text-[14px] py-4 rounded hover:bg-[#17251E] transition-colors flex items-center justify-center gap-2 block font-medium shadow-md"
@@ -578,13 +598,24 @@ function BookConsultationForm() {
                           </span>
                         </div>
                         {selectedTreatments.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={clearAllSelections}
-                            className="font-label-caps text-xs text-[#344C3D] hover:text-[#17251E] tracking-wider uppercase underline underline-offset-4 transition-colors font-semibold"
-                          >
-                            CLEAR SELECTION
-                          </button>
+                          <div className="flex items-center gap-4">
+                            <button
+                              type="button"
+                              onClick={clearAllSelections}
+                              className="font-label-caps text-xs text-[#344C3D] hover:text-[#17251E] tracking-wider uppercase underline underline-offset-4 transition-colors font-semibold"
+                            >
+                              CLEAR SELECTION
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleNext}
+                              aria-label="Proceed to next step"
+                              className="bg-[#1C3329] text-[#F5F5DC] hover:bg-[#17251E] font-button text-xs tracking-wider uppercase px-4 py-2 rounded inline-flex items-center gap-1.5 font-medium shadow-sm transition-colors"
+                            >
+                              <span>Next</span>
+                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                          </div>
                         )}
                       </div>
 
