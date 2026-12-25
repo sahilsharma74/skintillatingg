@@ -136,7 +136,7 @@ export default function Footer() {
 
           {/* Copyright Sub-footer */}
           <div className="px-6 sm:px-10 md:px-16 lg:px-20 max-w-[1440px] mx-auto pt-6 border-t border-[#657A6A]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#F5F5DC]/55 font-body-md text-[11px] font-light">
-            <span>© 2024 Dr. Akshaya Jain. Excellence in Aesthetic Cosmetology.</span>
+            <span>© {new Date().getFullYear()} Dr. Akshaya Jain. Excellence in Aesthetic Cosmetology.</span>
             <div className="flex items-center gap-5">
               <span className="font-label-caps text-[10px] tracking-[0.18em] uppercase text-[#AEB9A9]/70">
                 Luxury Medical Editorial Practice

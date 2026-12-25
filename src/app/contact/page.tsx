@@ -4,6 +4,11 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FAQ_DATA } from "@/data/faqs";
+import {
+  validateIndianPhone,
+  buildWhatsAppInquiryMessage,
+  getWhatsAppUrl,
+} from "@/lib/whatsapp";
 
 export default function ContactPage() {
   // Form State
@@ -18,6 +23,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   // Accordion State
   const [openFaq, setOpenFaq] = useState<string | null>("faq-booking");
@@ -31,8 +37,8 @@ export default function ContactPage() {
     if (!formData.fullName.trim()) newErrors.fullName = "Full name is required";
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^[0-[#]?\d{8,15}$/.test(formData.phone.replace(/[\s\-]/g, ""))) {
-      newErrors.phone = "Please enter a valid phone number";
+    } else if (!validateIndianPhone(formData.phone)) {
+      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g., 9876543210)";
     }
     if (!formData.email.trim()) {
       newErrors.email = "Email address is required";
@@ -51,11 +57,19 @@ export default function ContactPage() {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    // Simulate API request readiness
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 1000);
+    const message = buildWhatsAppInquiryMessage({
+      name: formData.fullName,
+      phone: formData.phone,
+      email: formData.email,
+      inquiryType: `General Inquiry — ${formData.subject.trim()}`,
+      message: formData.message,
+    });
+    const url = getWhatsAppUrl(message);
+    setWhatsappUrl(url);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+    setIsSubmitting(false);
+    setIsSuccess(true);
   };
 
   return (
@@ -193,17 +207,31 @@ export default function ContactPage() {
                   Inquiry Details Recorded
                 </h4>
                 <p className="font-body-md text-sm text-[#1C3329]/90 max-w-md mx-auto">
-                  Thank you for reaching out. Your message has been formatted for our clinic coordinator. We will contact you via phone or email shortly.
+                  Thank you for reaching out. Your inquiry has been formatted for our clinic coordinator on WhatsApp. If WhatsApp did not open automatically, click below.
                 </p>
-                <button
-                  onClick={() => {
-                    setIsSuccess(false);
-                    setFormData({ fullName: "", phone: "", email: "", subject: "", message: "" });
-                  }}
-                  className="bg-[#1C3329] text-[#F5F5DC] font-button text-xs px-6 py-3 rounded hover:bg-[#1C3329]/90 transition-colors font-medium shadow-md"
-                >
-                  Send Another Message
-                </button>
+                <div className="flex flex-wrap justify-center gap-3 pt-1">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-[#1C3329] text-[#F5F5DC] font-button text-xs px-6 py-3 rounded hover:bg-[#1C3329]/90 transition-colors font-medium shadow-md inline-flex items-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-base">chat</span>
+                      <span>Continue on WhatsApp</span>
+                    </a>
+                  )}
+                  <button
+                    onClick={() => {
+                      setIsSuccess(false);
+                      setWhatsappUrl("");
+                      setFormData({ fullName: "", phone: "", email: "", subject: "", message: "" });
+                    }}
+                    className="border border-[#1C3329] text-[#17251E] font-button text-xs px-6 py-3 rounded hover:bg-[#1C3329]/10 transition-colors font-medium"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
